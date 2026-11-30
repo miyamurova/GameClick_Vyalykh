@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace pr3.Classes
+namespace GameClick_Vyalykh.Classes
 {
     public class PersonInfo
     {

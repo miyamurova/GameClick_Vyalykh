@@ -14,6 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
+
 namespace GameClick_Vyalykh
 {
     /// <summary>
@@ -21,24 +22,27 @@ namespace GameClick_Vyalykh
     /// </summary>
     public partial class MainWindow : Window
     {
+        DispatcherTimer dispatcherTimer = new DispatcherTimer();
         public Classes.PersonInfo Player = new Classes.PersonInfo("Student", 100, 10, 1, 0, 0, 5);
         public List<Classes.PersonInfo> Enemys = new List<Classes.PersonInfo>();
+        public Classes.PersonInfo Enemy;
         public MainWindow()
         {
             InitializeComponent();
-            UserInfoPlayer(); 
+            UserInfoPlayer();
             Enemys.Add(new Classes.PersonInfo("Название врага №1", 100, 20, 1, 15, 5, 20));
             Enemys.Add(new Classes.PersonInfo("Название врага №2", 20, 5, 1, 5, 2, 5));
             Enemys.Add(new Classes.PersonInfo("Название врага №3", 50, 3, 1, 10, 10, 15));
-            DispatcherTimer dispatcherTimer = new DispatcherTimer();
             //Задаем настройки для таймера
             dispatcherTimer.Tick += AttackPlayer;
             //Задаем интервал с которым выполняется таймер
             dispatcherTimer.Interval = new System.TimeSpan(0, 0, 10);
             //Запускаем таймер
             dispatcherTimer.Start();
+            //Вызываем метод выбора случайного противника
             SelectEnemy();
         }
+        /// <summary> Метод случайного противника
         public void SelectEnemy()
         {
             //Выбираем случайный индекс противника 
@@ -53,6 +57,15 @@ namespace GameClick_Vyalykh
                 Enemys[Id].Damage);
 
         }
+        /// <summary> Метод который наносит периодический урон игроку
+        private void AttackPlayer(object sender, EventArgs e)
+        {
+            //Наносим урон в процентном соотношении имеющейся брони
+            Player.Health -= Convert.ToInt32(Enemy.Damage * 100f / (100f - Player.Armor));
+            //Обновляем характеристики персонажа
+            UserInfoPlayer();
+        }
+        /// <summary> Метод, который наносит периодический урон врагу
         public void UserInfoPlayer()
         {
             // Если уровень персонажа больше чем 100 * уровень персонажа
@@ -78,16 +91,22 @@ namespace GameClick_Vyalykh
             playerMoney.Content = "Монеты: " + Player.Money;
 
         }
-        private void AttackPlayer(object sender, MouseButtonEventArgs e)
-        {
-            //Наносим урон в процентном соотношении имеющейся брони
-            Player.Health -= Convert.ToInt32(Enemy.Damage * 100f / (100f - Player.Armor));
-            //Обновляем характеристики персонажа
-            UserInfoPlayer();
-        }
+
         private void AttackEmemy(object sender, MouseButtonEventArgs e)
         {
-
+            Enemy.Health -= Convert.ToInt32(Enemy.Damage * 100f / (100f - Player.Armor));
+            if (Enemy.Health <= 0)
+            {
+                Player.Glasses += Enemy.Glasses;
+                Player.Money += Enemy.Money;
+                UserInfoPlayer();
+                SelectEnemy();
+            }
+            else
+            {
+                emptyHealth.Content = "Жизненные показатели: " + Enemy.Health;
+                emptyArmor.Content = "Броня: " + Enemy.Armor;
+            }
         }
     }
 }
