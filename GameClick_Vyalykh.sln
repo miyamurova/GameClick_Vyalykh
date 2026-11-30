@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameClick_Vyalykh", "GameClick_Vyalykh\GameClick_Vyalykh.csproj", "{A7738273-DFA7-4522-8CD5-578FA509F629}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A7738273-DFA7-4522-8CD5-578FA509F629}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7738273-DFA7-4522-8CD5-578FA509F629}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7738273-DFA7-4522-8CD5-578FA509F629}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7738273-DFA7-4522-8CD5-578FA509F629}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {335CFF02-AA3B-419A-8B6D-C3892D74DCBE}
+	EndGlobalSection
+EndGlobal
