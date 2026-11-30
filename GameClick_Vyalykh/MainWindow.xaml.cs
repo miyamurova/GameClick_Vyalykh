@@ -37,6 +37,21 @@ namespace GameClick_Vyalykh
             dispatcherTimer.Interval = new System.TimeSpan(0, 0, 10);
             //Запускаем таймер
             dispatcherTimer.Start();
+            SelectEnemy();
+        }
+        public void SelectEnemy()
+        {
+            //Выбираем случайный индекс противника 
+            int Id = new Random().Next(0, Enemys.Count);
+            Enemy = new Classes.PersonInfo(
+                Enemys[Id].Name,
+                Enemys[Id].Health,
+                Enemys[Id].Armor,
+                Enemys[Id].Level,
+                Enemys[Id].Glasses,
+                Enemys[Id].Money,
+                Enemys[Id].Damage);
+
         }
         public void UserInfoPlayer()
         {
@@ -65,7 +80,10 @@ namespace GameClick_Vyalykh
         }
         private void AttackPlayer(object sender, MouseButtonEventArgs e)
         {
-
+            //Наносим урон в процентном соотношении имеющейся брони
+            Player.Health -= Convert.ToInt32(Enemy.Damage * 100f / (100f - Player.Armor));
+            //Обновляем характеристики персонажа
+            UserInfoPlayer();
         }
         private void AttackEmemy(object sender, MouseButtonEventArgs e)
         {
