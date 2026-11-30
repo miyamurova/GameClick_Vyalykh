@@ -22,10 +22,21 @@ namespace GameClick_Vyalykh
     public partial class MainWindow : Window
     {
         public Classes.PersonInfo Player = new Classes.PersonInfo("Student", 100, 10, 1, 0, 0, 5);
+        public List<Classes.PersonInfo> Enemys = new List<Classes.PersonInfo>();
         public MainWindow()
         {
             InitializeComponent();
-            UserInfoPlayer();
+            UserInfoPlayer(); 
+            Enemys.Add(new Classes.PersonInfo("Название врага №1", 100, 20, 1, 15, 5, 20));
+            Enemys.Add(new Classes.PersonInfo("Название врага №2", 20, 5, 1, 5, 2, 5));
+            Enemys.Add(new Classes.PersonInfo("Название врага №3", 50, 3, 1, 10, 10, 15));
+            DispatcherTimer dispatcherTimer = new DispatcherTimer();
+            //Задаем настройки для таймера
+            dispatcherTimer.Tick += AttackPlayer;
+            //Задаем интервал с которым выполняется таймер
+            dispatcherTimer.Interval = new System.TimeSpan(0, 0, 10);
+            //Запускаем таймер
+            dispatcherTimer.Start();
         }
         public void UserInfoPlayer()
         {
@@ -50,6 +61,10 @@ namespace GameClick_Vyalykh
             playerLevel.Content = "Уровень: " + Player.Level;
             playerGlasses.Content = "Опыт: " + Player.Glasses;
             playerMoney.Content = "Монеты: " + Player.Money;
+
+        }
+        private void AttackPlayer(object sender, MouseButtonEventArgs e)
+        {
 
         }
         private void AttackEmemy(object sender, MouseButtonEventArgs e)
