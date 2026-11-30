@@ -28,8 +28,9 @@ namespace GameClick_Vyalykh.Classes
 
         /// <summary> Урон 
         public float Damage { get; set; }
-
-          public PersonInfo(string Name, int Health, int Armor, int Level, int Glasses, int Money, float Damage)
+        /// <summary> Множитель золота 
+        public int Gold { get; set; }
+        public PersonInfo(string Name, int Health, int Armor, int Level, int Glasses, int Money, float Damage)
         {
             this.Name = Name;
             this.Health = Health;

@@ -23,7 +23,8 @@ namespace GameClick_Vyalykh
     public partial class MainWindow : Window
     {
         DispatcherTimer dispatcherTimer = new DispatcherTimer();
-        public Classes.PersonInfo Player = new Classes.PersonInfo("Student", 100, 10, 1, 0, 0, 5);
+        Random rnd = new Random();
+        public Classes.PersonInfo Player = new Classes.PersonInfo("Student", 100, 10, 1, 95, 0, 5);
         public List<Classes.PersonInfo> Enemys = new List<Classes.PersonInfo>();
         public Classes.PersonInfo Enemy;
         public MainWindow()
@@ -45,8 +46,7 @@ namespace GameClick_Vyalykh
         /// <summary> Метод случайного противника
         public void SelectEnemy()
         {
-            //Выбираем случайный индекс противника 
-            int Id = new Random().Next(0, Enemys.Count);
+            int Id = rnd.Next(0, Enemys.Count);
             Enemy = new Classes.PersonInfo(
                 Enemys[Id].Name,
                 Enemys[Id].Health,
@@ -55,6 +55,9 @@ namespace GameClick_Vyalykh
                 Enemys[Id].Glasses,
                 Enemys[Id].Money,
                 Enemys[Id].Damage);
+            emptyImage.Source = new BitmapImage(new Uri($"Image/monstr_{Id}.png", UriKind.Relative));
+            emptyHealth.Content = "Жизненные показатели: " + Enemy.Health;
+            emptyArmor.Content = "Броня: " + Enemy.Armor;
 
         }
         /// <summary> Метод который наносит периодический урон игроку
@@ -64,12 +67,18 @@ namespace GameClick_Vyalykh
             Player.Health -= Convert.ToInt32(Enemy.Damage * 100f / (100f - Player.Armor));
             //Обновляем характеристики персонажа
             UserInfoPlayer();
+            if (Player.Health <= 0)
+            {
+                dispatcherTimer.Stop();
+                MessageBox.Show("Вы проиграли!");
+                this.Close();
+            }
         }
         /// <summary> Метод, который наносит периодический урон врагу
         public void UserInfoPlayer()
         {
             // Если уровень персонажа больше чем 100 * уровень персонажа
-            if (Player.Glasses > 100 * Player.Level)
+            if (Player.Glasses >= 100 * Player.Level)
             {
                 // Увеличиваем уровень на 1
                 Player.Level++;
@@ -81,6 +90,10 @@ namespace GameClick_Vyalykh
                 Player.Damage++;
                 // Увеличиваем броню на 1
                 Player.Armor++;
+                if (Player.Gold < 20)
+                {
+                    Player.Gold += 5;
+                }
             }
 
             // выводим данные на экран
@@ -88,17 +101,17 @@ namespace GameClick_Vyalykh
             playerArmor.Content = "Броня: " + Player.Armor;
             playerLevel.Content = "Уровень: " + Player.Level;
             playerGlasses.Content = "Опыт: " + Player.Glasses;
-            playerMoney.Content = "Монеты: " + Player.Money;
+            playerMoney.Content = "Монеты: " + Player.Money + " (Бонус: +" + Player.Gold + "%)";
 
         }
 
-        private void AttackEmemy(object sender, MouseButtonEventArgs e)
+        private void AttackEnemy(object sender, MouseButtonEventArgs e)
         {
-            Enemy.Health -= Convert.ToInt32(Enemy.Damage * 100f / (100f - Player.Armor));
+            Enemy.Health -= Convert.ToInt32(Player.Damage * 100f / (100f - Enemy.Armor));
             if (Enemy.Health <= 0)
             {
                 Player.Glasses += Enemy.Glasses;
-                Player.Money += Enemy.Money;
+                Player.Money += Enemy.Money + (Enemy.Money * Player.Gold / 100);
                 UserInfoPlayer();
                 SelectEnemy();
             }
@@ -107,6 +120,9 @@ namespace GameClick_Vyalykh
                 emptyHealth.Content = "Жизненные показатели: " + Enemy.Health;
                 emptyArmor.Content = "Броня: " + Enemy.Armor;
             }
+
+
         }
+
     }
 }

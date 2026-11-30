@@ -55,11 +55,9 @@
             Margin="10"
             Background="#FFFDFDFD"
             Grid.Column="1"
-            MouseDown="AttackEmemy">
+            MouseDown="AttackEnemy">
                 <Grid>
-                    <Image x:Name="emptyImage" 
-                       Margin="10,10,10.2,185.4"
-                       Source="Image/monstr_2.png"/>
+                    <Image x:Name="emptyImage" Margin="10,10,10.2,185.4" Source="Image/monstr_2.png"/>
                     <Label Content="Основные характеристики персонажа:"
                        HorizontalAlignment="Left"
                        VerticalAlignment="Bottom"
